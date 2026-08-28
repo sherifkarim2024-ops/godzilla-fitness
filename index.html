@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godzilla Fitness Club | نادي جودزيلا للياقة البدنية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0b09;
+    --concrete:#17190f;
+    --concrete-2:#20241a;
+    --bone:#ece7d8;
+    --bone-dim:#a8a596;
+    --toxic:#c8ff3d;
+    --toxic-dim:#8fbf1f;
+    --alert:#ff5a2a;
+    --line:rgba(236,231,216,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:'Tajawal',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--toxic);color:var(--void);}
+
+  h1,h2,h3,.brand,.roar{
+    font-family:'Lalezar',sans-serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:linear-gradient(180deg, rgba(10,11,9,0.92), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .brand{font-size:1.6rem;color:var(--bone);display:flex;align-items:center;gap:10px;}
+  .brand span{color:var(--toxic);}
+  nav.links{display:flex;gap:34px;font-size:0.95rem;font-weight:700;}
+  nav.links a{position:relative;padding-bottom:4px;transition:color .25s;}
+  nav.links a:hover{color:var(--toxic);}
+  .nav-cta{
+    background:var(--toxic);color:var(--void);padding:10px 22px;border-radius:2px;
+    font-weight:900;font-size:0.9rem;box-shadow:0 0 0 1px rgba(200,255,61,0.4);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,255,61,0.25);}
+  .burger{display:none;font-size:1.6rem;color:var(--bone);background:none;border:none;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    justify-content:flex-end;padding:0 6vw 90px;
+    background:
+      linear-gradient(180deg, rgba(10,11,9,0.35) 0%, rgba(10,11,9,0.55) 45%, var(--void) 96%),
+      url('https://images.unsplash.com/photo-1637430308606-86576d8fef3c?auto=format&fit=crop&w=1800&q=70') center 30%/cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 15% 100%, rgba(200,255,61,0.16), transparent 55%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--toxic);font-weight:800;font-size:0.85rem;letter-spacing:2px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--toxic);display:inline-block;}
+  .hero h1{
+    font-size:clamp(3.2rem, 9vw, 8rem);
+    line-height:0.92;color:var(--bone);
+    text-shadow:0 4px 40px rgba(0,0,0,0.6);
+  }
+  .hero h1 .hl{color:var(--toxic);}
+  .hero-sub{
+    max-width:560px;margin-top:22px;font-size:1.15rem;color:var(--bone-dim);line-height:1.9;
+  }
+  .hero-ctas{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--toxic);color:var(--void);padding:16px 34px;font-weight:900;
+    font-size:1rem;border-radius:2px;transition:transform .2s, box-shadow .2s;
+    box-shadow:0 0 0 1px rgba(200,255,61,0.5);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(200,255,61,0.3);}
+  .btn-ghost{
+    border:1.5px solid var(--line);color:var(--bone);padding:16px 34px;font-weight:700;
+    border-radius:2px;transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--toxic);color:var(--toxic);}
+
+  .statbar{
+    position:absolute;bottom:0;left:0;right:0;
+    display:flex;flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    background:rgba(10,11,9,0.75);
+    backdrop-filter:blur(6px);
+  }
+  .statbar .stat{
+    flex:1;min-width:170px;padding:16px 6vw;
+    border-inline-end:1px solid var(--line);
+    font-size:0.9rem;color:var(--bone-dim);
+    display:flex;align-items:center;gap:10px;
+  }
+  .statbar .stat b{color:var(--bone);font-weight:800;}
+  .statbar .stat .dot{color:var(--toxic);}
+
+  /* ---------- SEISMOGRAPH DIVIDER (signature element) ---------- */
+  .quake{
+    position:relative;height:90px;background:var(--void);overflow:hidden;
+  }
+  .quake svg{position:absolute;top:50%;transform:translateY(-50%);width:220%;height:70px;}
+  .quake .line{fill:none;stroke:var(--toxic);stroke-width:2;opacity:0.85;}
+  .quake .track{animation:drift 14s linear infinite;}
+  @keyframes drift{from{transform:translateX(0) translateY(-50%);}to{transform:translateX(-50%) translateY(-50%);}}
+  .quake-label{
+    position:absolute;top:50%;transform:translateY(-50%);
+    font-family:'Lalezar',sans-serif;font-size:0.75rem;letter-spacing:3px;color:var(--bone-dim);
+    background:var(--void);padding:0 16px;z-index:2;
+  }
+  .quake-label.right{right:6vw;}
+  .quake-label.left{left:6vw;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 6vw;position:relative;}
+  .tag{
+    color:var(--toxic);font-weight:800;font-size:0.82rem;letter-spacing:3px;
+    display:block;margin-bottom:16px;
+  }
+  .section-title{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;max-width:820px;}
+  .section-lead{color:var(--bone-dim);max-width:620px;margin-top:20px;font-size:1.05rem;line-height:1.9;}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+    background:var(--concrete);
+  }
+  .about-media{position:relative;}
+  .about-media img{
+    width:100%;height:480px;object-fit:cover;filter:grayscale(35%) contrast(1.08);
+    border:1px solid var(--line);
+  }
+  .about-media .frame{
+    position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--toxic);
+    z-index:-1;
+  }
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:44px;border:1px solid var(--line);}
+  .stat-grid .cell{background:var(--concrete);padding:26px;}
+  .stat-grid .cell .num{font-family:'Lalezar',sans-serif;font-size:2.4rem;color:var(--toxic);}
+  .stat-grid .cell .cap{font-size:0.85rem;color:var(--bone-dim);margin-top:6px;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--void);}
+  .gallery-grid{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:50px;
+  }
+  .gallery-grid a{grid-row:span 2;position:relative;overflow:hidden;border:1px solid var(--line);}
+  .gallery-grid a:nth-child(2){grid-row:span 1;}
+  .gallery-grid a:nth-child(3){grid-row:span 1;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease, filter .4s;filter:grayscale(20%);}
+  .gallery-grid a:hover img{transform:scale(1.07);filter:grayscale(0%);}
+  .gallery-grid .cap{
+    position:absolute;bottom:0;right:0;left:0;padding:16px 18px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+    font-weight:800;font-size:0.95rem;
+  }
+
+  /* ---------- PROGRAMS ---------- */
+  .programs{background:var(--concrete);}
+  .prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:56px;border:1px solid var(--line);}
+  .prog{background:var(--concrete);padding:38px 28px;transition:background .25s;}
+  .prog:hover{background:var(--concrete-2);}
+  .prog .idx{font-family:'Lalezar',sans-serif;color:var(--toxic-dim);font-size:1rem;}
+  .prog h3{font-size:1.5rem;margin-top:14px;color:var(--bone);}
+  .prog p{color:var(--bone-dim);margin-top:10px;font-size:0.92rem;line-height:1.8;}
+
+  /* ---------- MEMBERSHIP ---------- */
+  .plans{background:var(--void);}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;}
+  .plan{
+    border:1px solid var(--line);padding:44px 30px;background:var(--concrete);
+    display:flex;flex-direction:column;gap:18px;position:relative;
+  }
+  .plan.feat{border-color:var(--toxic);background:var(--concrete-2);}
+  .plan.feat::before{
+    content:"الأكثر طلبًا";position:absolute;top:-14px;right:30px;
+    background:var(--toxic);color:var(--void);font-weight:900;font-size:0.75rem;
+    padding:6px 14px;
+  }
+  .plan h3{font-size:1.9rem;color:var(--bone);}
+  .plan .price{font-family:'Lalezar',sans-serif;font-size:1.15rem;color:var(--toxic);}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;color:var(--bone-dim);font-size:0.92rem;}
+  .plan ul li::before{content:"◆ ";color:var(--toxic-dim);}
+  .plan .btn-ghost, .plan .btn-primary{text-align:center;margin-top:auto;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--concrete);}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+  .rev{border:1px solid var(--line);padding:30px;background:var(--concrete-2);}
+  .rev .stars{color:var(--toxic);letter-spacing:3px;margin-bottom:14px;}
+  .rev p{color:var(--bone);font-size:1rem;line-height:1.8;}
+
+  /* ---------- LOCATION / CTA ---------- */
+  .location{background:var(--void);}
+  .loc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch;margin-top:50px;}
+  .loc-info{display:flex;flex-direction:column;gap:24px;justify-content:center;}
+  .loc-row{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:20px;}
+  .loc-row .ic{color:var(--toxic);font-family:'Lalezar',sans-serif;font-size:1.3rem;}
+  .loc-row b{display:block;color:var(--bone);font-size:1.05rem;margin-bottom:4px;}
+  .loc-row span{color:var(--bone-dim);font-size:0.92rem;line-height:1.7;}
+  .map-frame{border:1px solid var(--line);min-height:380px;filter:grayscale(60%) invert(92%) contrast(88%);}
+  .map-frame iframe{width:100%;height:100%;min-height:380px;border:0;display:block;}
+
+  .final-cta{
+    background:linear-gradient(135deg, var(--concrete-2), var(--void));
+    text-align:center;padding:130px 6vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .final-cta h2{font-size:clamp(2.4rem,7vw,5rem);}
+  .final-cta .hl{color:var(--toxic);}
+  .final-cta p{color:var(--bone-dim);max-width:520px;margin:22px auto 40px;font-size:1.05rem;}
+
+  footer{padding:60px 6vw 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;color:var(--bone-dim);font-size:0.85rem;}
+  footer .brand{font-size:1.3rem;}
+  footer .cols{display:flex;gap:70px;flex-wrap:wrap;}
+  footer .col h4{color:var(--bone);font-size:0.85rem;margin-bottom:14px;letter-spacing:1px;}
+  footer .col a{display:block;color:var(--bone-dim);margin-bottom:9px;transition:color .2s;}
+  footer .col a:hover{color:var(--toxic);}
+  .bottom-line{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;text-align:center;width:100%;color:var(--bone-dim);font-size:0.8rem;}
+
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .about, .loc-wrap{grid-template-columns:1fr;}
+    .about-media img{height:320px;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .gallery-grid a{grid-row:auto !important;height:220px;}
+    .prog-grid{grid-template-columns:1fr 1fr;}
+    .plan-grid, .rev-grid{grid-template-columns:1fr;}
+    section{padding:80px 6vw;}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<header>
+  <div class="brand">GODZILLA<span>.FIT</span></div>
+  <nav class="links">
+    <a href="#about">مين احنا</a>
+    <a href="#gallery">صور النادي</a>
+    <a href="#programs">البرامج</a>
+    <a href="#plans">العضويات</a>
+    <a href="#location">الموقع</a>
+  </nav>
+  <a class="nav-cta" href="tel:+201025766876">اتصل الآن</a>
+  <button class="burger">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">نادي جودزيلا للياقة البدنية — مدينة نصر</div>
+  <h1>قوة بتهزّ <span class="hl">الأرض</span><br>مش بس بتلمّع الجسم</h1>
+  <p class="hero-sub">أوزان حرة، تدريب شخصي، وملاكمة في مساحة مبنية للي بيدوّر على تمرين حقيقي، مش استوديو تصوير. جسمك يوصل لحجم أكبر من طاقته.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="tel:+201025766876">احجز تجربة مجانية</a>
+    <a class="btn-ghost" href="#gallery">شوف النادي من جوه</a>
+  </div>
+
+  <div class="statbar">
+    <div class="stat"><span class="dot">★</span> <b>4.2</b> من 130 تقييم على جوجل</div>
+    <div class="stat"><span class="dot">◆</span> مفتوح يوميًا <b>8ص – 2ص</b></div>
+    <div class="stat"><span class="dot">◆</span> <b>مدينة نصر</b>، القاهرة</div>
+  </div>
+</section>
+
+<div class="quake">
+  <span class="quake-label right">تريّد جودزيلا</span>
+  <span class="quake-label left">قوة القياس</span>
+  <svg viewBox="0 0 800 70" preserveAspectRatio="none" class="track">
+    <path class="line" d="M0,35 L60,35 L75,10 L90,60 L105,35 L160,35 L175,20 L190,50 L205,35 L280,35 L300,5 L320,65 L340,35 L420,35 L435,15 L450,55 L465,35 L540,35 L560,8 L580,62 L600,35 L680,35 L695,22 L710,48 L725,35 L800,35"/>
+  </svg>
+  <svg viewBox="0 0 800 70" preserveAspectRatio="none" class="track" style="left:100%;">
+    <path class="line" d="M0,35 L60,35 L75,10 L90,60 L105,35 L160,35 L175,20 L190,50 L205,35 L280,35 L300,5 L320,65 L340,35 L420,35 L435,15 L450,55 L465,35 L540,35 L560,8 L580,62 L600,35 L680,35 L695,22 L710,48 L725,35 L800,35"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <span class="tag">// الفلسفة</span>
+    <h2 class="section-title">مش نادي بيقولّك "خد راحتك"</h2>
+    <p class="section-lead">جودزيلا مش اسم اختياري. النادي اتبنى على فكرة إن التمرين لازم يكون أكبر من راحتك — حديد حقيقي، مدربين بيتابعوا كل تكرار، وجو بيدفعك تكمل لما جسمك يقولّك قف. من مدينة نصر، بنستقبل كل مستوى: من أول تمرين ليك لحد لو بتستعد لبطولة.</p>
+    <div class="stat-grid">
+      <div class="cell"><div class="num">4.2</div><div class="cap">تقييم جوجل (130+ رأي)</div></div>
+      <div class="cell"><div class="num">18</div><div class="cap">ساعة تشغيل يوميًا</div></div>
+      <div class="cell"><div class="num">7</div><div class="cap">أيام في الأسبوع</div></div>
+      <div class="cell"><div class="num">+1</div><div class="cap">مكان في مدينة نصر</div></div>
+    </div>
+  </div>
+  <div class="about-media">
+    <div class="frame"></div>
+    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=70" alt="تدريب أوزان حرة في جودزيلا فيتنس">
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <span class="tag">// من جوه النادي</span>
+  <h2 class="section-title">مساحة اتبنت عشان تشتغل، مش عشان تتصور بس</h2>
+  <div class="gallery-grid">
+    <a href="#">
+      <img src="https://images.unsplash.com/photo-1637430308606-86576d8fef3c?auto=format&fit=crop&w=1400&q=70" alt="منطقة الأوزان الحرة">
+      <div class="cap">منطقة الأوزان الحرة</div>
+    </a>
+    <a href="#">
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=70" alt="تدريب البار الحر">
+      <div class="cap">الرفعات الأساسية</div>
+    </a>
+    <a href="#">
+      <img src="https://images.unsplash.com/photo-1622599490476-f804e3092019?auto=format&fit=crop&w=900&q=70" alt="ركن الملاكمة">
+      <div class="cap">ركن الملاكمة</div>
+    </a>
+  </div>
+</section>
+
+<div class="quake" style="background:var(--concrete);">
+  <svg viewBox="0 0 800 70" preserveAspectRatio="none" class="track">
+    <path class="line" d="M0,35 L60,35 L75,10 L90,60 L105,35 L160,35 L175,20 L190,50 L205,35 L280,35 L300,5 L320,65 L340,35 L420,35 L435,15 L450,55 L465,35 L540,35 L560,8 L580,62 L600,35 L680,35 L695,22 L710,48 L725,35 L800,35"/>
+  </svg>
+  <svg viewBox="0 0 800 70" preserveAspectRatio="none" class="track" style="left:100%;">
+    <path class="line" d="M0,35 L60,35 L75,10 L90,60 L105,35 L160,35 L175,20 L190,50 L205,35 L280,35 L300,5 L320,65 L340,35 L420,35 L435,15 L450,55 L465,35 L540,35 L560,8 L580,62 L600,35 L680,35 L695,22 L710,48 L725,35 L800,35"/>
+  </svg>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <span class="tag">// البرامج</span>
+  <h2 class="section-title">اختار المعركة اللي هتخوضها النهاردة</h2>
+  <div class="prog-grid">
+    <div class="prog">
+      <div class="idx">01</div>
+      <h3>حديد حر</h3>
+      <p>سكوات، ديدلفت، بنش — المساحة والمعدات اللي محتاجها عشان ترفع أرقام حقيقية.</p>
+    </div>
+    <div class="prog">
+      <div class="idx">02</div>
+      <h3>تدريب شخصي</h3>
+      <p>مدرب مخصص ليك، خطة مبنية على هدفك، ومتابعة أسبوعية لتقدمك.</p>
+    </div>
+    <div class="prog">
+      <div class="idx">03</div>
+      <h3>ملاكمة ودفاع عن النفس</h3>
+      <p>تفريغ طاقة حقيقي، تحسين لياقتك القلبية، وثقة بجسمك جوه وبرا النادي.</p>
+    </div>
+    <div class="prog">
+      <div class="idx">04</div>
+      <h3>كارديو وتحمل</h3>
+      <p>جلسات مصممة لحرق الدهون وزيادة قدرتك على الاستمرار في أي مجهود.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="plans">
+  <span class="tag">// العضويات</span>
+  <h2 class="section-title">اختار حجمك</h2>
+  <p class="section-lead">الأسعار بتتحدث بشكل دوري حسب العروض — كلم فريقنا وهيرشدوك لأنسب باقة لهدفك وميزانيتك.</p>
+  <div class="plan-grid">
+    <div class="plan">
+      <h3>كايجو</h3>
+      <div class="price">اشتراك شهري أساسي</div>
+      <ul>
+        <li>دخول كامل لصالة الأوزان الحرة</li>
+        <li>استخدام الأجهزة والكارديو</li>
+        <li>خزانة يومية</li>
+      </ul>
+      <a class="btn-ghost" href="tel:+201025766876">اسأل عن السعر</a>
+    </div>
+    <div class="plan feat">
+      <h3>تايتن</h3>
+      <div class="price">اشتراك شهري بريميم</div>
+      <ul>
+        <li>كل مميزات باقة كايجو</li>
+        <li>حصتين تدريب شخصي شهريًا</li>
+        <li>حصص الملاكمة والكارديو الجماعية</li>
+        <li>خطة تغذية مبدئية</li>
+      </ul>
+      <a class="btn-primary" href="tel:+201025766876">احجز الباقة</a>
+    </div>
+    <div class="plan">
+      <h3>جودزيلا</h3>
+      <div class="price">عضوية VIP</div>
+      <ul>
+        <li>كل مميزات باقة تايتن</li>
+        <li>تدريب شخصي غير محدود</li>
+        <li>متابعة تغذية شهرية</li>
+        <li>أولوية حجز في كل الأوقات</li>
+      </ul>
+      <a class="btn-ghost" href="tel:+201025766876">اسأل عن السعر</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <span class="tag">// كلام الأعضاء</span>
+  <h2 class="section-title">اللي جربوا الوحش قالوا إيه</h2>
+  <div class="rev-grid">
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>أفضل نادي جربته، والمدرب فيكي شخص محترم وبيهتم بالتفاصيل.</p>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>مكان ممتاز فعلاً، تنظيم وأجهزة كويسة.</p>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>تجربة رائعة من أول يوم ليها.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <span class="tag">// الموقع والمواعيد</span>
+  <h2 class="section-title">تعالى شوف الوحش بنفسك</h2>
+  <div class="loc-wrap">
+    <div class="loc-info">
+      <div class="loc-row">
+        <div class="ic">◆</div>
+        <div><b>العنوان</b><span>13 مهدي عرفة، منطقة العاشرة، مدينة نصر، القاهرة</span></div>
+      </div>
+      <div class="loc-row">
+        <div class="ic">◆</div>
+        <div><b>مواعيد العمل</b><span>يوميًا من الساعة 8 صباحًا حتى 2 بعد منتصف الليل</span></div>
+      </div>
+      <div class="loc-row">
+        <div class="ic">◆</div>
+        <div><b>تليفون</b><span dir="ltr" style="unicode-bidi:plaintext;">+20 10 2576 6876</span></div>
+      </div>
+      <div class="loc-row">
+        <div class="ic">◆</div>
+        <div><b>تقييم جوجل</b><span>4.2 من 5 — أكتر من 130 تقييم</span></div>
+      </div>
+      <a class="btn-primary" style="align-self:flex-start;" href="tel:+201025766876">اتصل بينا دلوقتي</a>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps?q=Godzilla+Fitness+Club,+Nasr+City,+Cairo&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>مستني إيه؟ <span class="hl">الوحش</span> بيستناك</h2>
+  <p>أول تمرين ليك على حسابنا. تعالى شوف ليه اللي دخلوا مبيسيبوش.</p>
+  <a class="btn-primary" href="tel:+201025766876">احجز تجربتك المجانية</a>
+</section>
+
+<footer>
+  <div>
+    <div class="brand">GODZILLA<span style="color:var(--toxic);">.FIT</span></div>
+    <p style="margin-top:10px;max-width:260px;">نادي جودزيلا للياقة البدنية — مدينة نصر، القاهرة.</p>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <h4>روابط</h4>
+      <a href="#about">مين احنا</a>
+      <a href="#programs">البرامج</a>
+      <a href="#plans">العضويات</a>
+    </div>
+    <div class="col">
+      <h4>تواصل</h4>
+      <a href="tel:+201025766876" dir="ltr" style="unicode-bidi:plaintext;">+20 10 2576 6876</a>
+      <a href="#location">مدينة نصر، القاهرة</a>
+    </div>
+  </div>
+  <div class="bottom-line">© 2026 Godzilla Fitness Club — كل الحقوق محفوظة</div>
+</footer>
+
+</body>
+</html>
